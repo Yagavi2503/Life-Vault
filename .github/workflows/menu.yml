@@ -10,5 +10,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node test.js && node menu.test.js
+      - run: node test.js && node menu.test.js && node activity.test.js && node --check views.js
       - run: node --check household.js && node --check history.js
