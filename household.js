@@ -18,7 +18,7 @@ function showMenu(options, today) {
   for (const text of [
     'Dated today · ' + (useFirst.join(', ') || 'None'),
     'Combined shopping list · ' + (shopping.join(', ') || 'Nothing missing'),
-    evaluated + ' combinations checked' + (meals.length < count ? ' · Limited by eligible recipes' : '')
+    evaluated + (evaluated === 1 ? ' combination checked' : ' combinations checked') + (meals.length < count ? ' · Limited by eligible recipes' : '')
   ]) {
     const line = document.createElement('p');
     line.textContent = text;
@@ -99,7 +99,11 @@ function render(){
     row('meals',label+' · '+(r.missing.length?'Shopping list: '+r.missing.join(', '):'Key ingredients in stock'),
       [[votes.get(r.name)===1?'Liked ✓':'Like',()=>vote(1)],[votes.get(r.name)===-1?'Skipped ✓':'Less often',()=>vote(-1)]])
   }
-  $('status').textContent=(storage?'':'Storage unavailable · changes may be lost · ')+state.food.filter(f=>f.date===today).length+' items dated today · '+state.tasks.filter(t=>t.date<=today).length+' reminders due'
+  const dated = state.food.filter(item => item.date === today).length;
+  const due = state.tasks.filter(task => task.date <= today).length;
+  const warning = storage ? '' : 'Storage unavailable · changes may be lost · ';
+  $('status').textContent = warning + dated + (dated === 1 ? ' item' : ' items') +
+    ' dated today · ' + due + (due === 1 ? ' reminder due' : ' reminders due');
 }
 $('size').onchange = $('who').onchange = render;
 $('savePlan').onclick = () => historyAction('save');
