@@ -2,12 +2,29 @@
 
 **Plan three meals around one shopping list.** LifeVault compares combinations of recipes, filters household preferences and highlights pantry items dated today. The planner works locally with eight illustrative recipes.
 
+## Start with today’s question
+
+| Question | Choose | Example |
+|---|---|---|
+| What can I make without another shop? | Meal planner | Compare three dishes and share one list of missing ingredients. |
+| What needs using today? | Pantry | Enter rice and lemon with today’s date, then check the menu. |
+| Who dislikes onion? | Household | Save a nickname and an exact ingredient preference. |
+| Too tired to cook? | Order ideas | Copy a dish and open Swiggy to search manually. No account connection or automatic order. |
+| How much did I walk this week? | Activity | Import [example.csv](example.csv) to see the seven-day view. |
+| What do I need to remember? | Reminders | Put a date on a pantry check. |
+
+### Activity import
+
+Use a daily summary CSV with columns `date,steps,active_kcal`. Convert other formats first. Use YYYY-MM-DD dates, nonnegative whole steps and nonnegative decimal energy values. The importer accepts one row per date, up to 366 rows and 64 KiB. The chart covers the seven days ending on the latest date. Missing days do not count as zero. Bars are relative to the largest recorded day.
+
+This is a local file import, with no tracker account connection. Activity remains in page memory until cleared or reloaded. Calorie estimates do not influence menu scores. Swiggy opens independently and receives no household data from the app.
+
 ## Try the planner
 
 From this directory run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000 in a modern browser. Use the same host and port to return to your saved data.
 
-1. In an empty household, choose three meals. Eight eligible recipes produce **56 distinct menus**.
-2. Load **Try sample household**. The shared view excludes onion and milk. Choose Sam alone to see how the options change.
+1. Open Meal planner in an empty household and choose three meals. Eight eligible recipes produce **56 distinct menus**.
+2. Return Home, choose **Try sample household** and open Meal planner again. The shared view excludes onion and milk. Choose Sam alone to see how the options change.
 3. Add a pantry ingredient with today's date. Compare the dated items and combined shopping list before and after the change.
 4. Save a menu. Open Recent menus to compare snapshots. The shopping list reflects the pantry when saved.
 5. Add a reminder and mark it done. Reminders appear in the page only.
@@ -34,4 +51,4 @@ No sign-in, cloud backup, encrypted vault or remote model is provided. Use nickn
 
 ## Tests
 
-Use Node 18+ to run `node test.js` and `node menu.test.js`. These check exclusions, pantry dates, preference updates, combination counts, list deduplication and empty menus. [CI workflow](.github/workflows/menu.yml)
+Use Node 18+ to run `node test.js` , `node menu.test.js` and `node activity.test.js`. These check exclusions, pantry dates, preference updates, combination counts, list deduplication and empty menus. [CI workflow](.github/workflows/menu.yml)

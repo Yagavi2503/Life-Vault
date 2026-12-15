@@ -42,7 +42,7 @@ nav .brand {font-size:1.55rem;font-weight:800;gap:5px;margin-right:auto;letter-s
 nav .brand span {color:#e16446}
 header {position:relative;isolation:isolate;background:#ffe3c4;color:#253d32;border:0;padding:4%;border-radius:28px;overflow:hidden}
 header h1 {font-family:Georgia,serif;font-size:clamp(2.5rem,6vw,4.3rem);line-height:1;margin:14px 0}
-header svg {position:absolute;right:5%;top:4%;height:92%;width:30%;z-index:-1}
+header svg {background:transparent;position:absolute;right:5%;top:4%;height:92%;width:30%;z-index:-1}
 header p {max-width:62%}
 #choices {display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
 #choices a {align-self:stretch;background:#d4edda;padding:24px;border-radius:20px;border:2px solid transparent}
