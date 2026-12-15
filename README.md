@@ -9,15 +9,19 @@
 | What can I make without another shop? | Meal planner | Compare three dishes and share one list of missing ingredients. |
 | What needs using today? | Pantry | Enter rice and lemon with today’s date, then check the menu. |
 | Who dislikes onion? | Household | Save a nickname and an exact ingredient preference. |
-| Too tired to cook? | Order ideas | Copy a dish and open Swiggy to search manually. No account connection or automatic order. |
+| Too tired to cook? | Order ideas | Copy a dish and open Swiggy or Zomato to search manually. No account connection or automatic order. |
 | How much did I walk this week? | Activity | Import [example.csv](example.csv) to see the seven-day view. |
 | What do I need to remember? | Reminders | Put a date on a pantry check. |
 
 ### Activity import
 
-Use a daily summary CSV with columns `date,steps,active_kcal`. Convert other formats first. Use YYYY-MM-DD dates, nonnegative whole steps and nonnegative decimal energy values. The importer accepts one row per date, up to 366 rows and 64 KiB. The chart covers the seven days ending on the latest date. Missing days do not count as zero. Bars are relative to the largest recorded day.
+**Shopping.** Open Pantry after choosing a menu. Untick anything already in the cupboard, add extras and copy the combined list. Choose Zepto, Blinkit, firstclub, DMart Ready, bigbasket or Swiggy Instamart. These shortcuts open separate websites. Search and confirm stock, delivery and price yourself. Changing household inputs can refresh the checklist.
 
-This is a local file import, with no tracker account connection. Activity remains in page memory until cleared or reloaded. Calorie estimates do not influence menu scores. Swiggy opens independently and receives no household data from the app.
+**GPS workouts.** Open an activity in Strava or Garmin Connect, export GPX and select that file in Activity (8 MiB maximum). LifeVault sums great-circle distances between consecutive points within each track segment. Segment time includes stops. Missing or reversed timestamps suppress duration. GPS drift can affect distance. No coordinates are saved by LifeVault. Re-import after each workout.
+
+**Daily steps.** Use a daily summary CSV with columns `date,steps,active_kcal`. Convert other formats first. Use YYYY-MM-DD dates, nonnegative whole steps and nonnegative decimal energy values. The importer accepts one row per date, up to 366 rows and 64 KiB. The chart covers the seven days ending on the latest date. Missing days do not count as zero. Bars are relative to the largest recorded day.
+
+This is a local file import, with no tracker account connection. Activity remains in page memory until cleared or reloaded. Calorie estimates do not influence menu scores. Each provider opens independently and receives no household data from the app.
 
 ## Try the planner
 

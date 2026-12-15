@@ -4,7 +4,7 @@ const choices = [
   ['shelf','Pantry','What needs using today?', 'Check dates and shop missing ingredients.'],
   ['family','Household','Cooking for different tastes?', 'Save ingredients each person prefers to skip.'],
   ['order','Order ideas','Too tired to cook?', 'Take a dish idea from your menu to Swiggy or Zomato.'],
-  ['movement','Activity','Walked more this week?', 'Compare daily steps from a tracker export.'],
+  ['movement','Activity','Walked more this week?', 'Review daily steps or a GPS workout.'],
   ['list','Reminders','Keep forgetting the milk?', 'Put a date on your next grocery run.']
 ];
 
@@ -57,6 +57,15 @@ $('activityFile').onchange = async event => {
   const id = ++importId;
   $('days').replaceChildren();
   try {
+    if (/\.gpx$/i.test(file.name)) {
+      if (file.size > 8 * 1024 * 1024) throw Error('Choose a GPX file up to 8 MiB.');
+      const xml = await file.text();
+      if (id !== importId) return;
+      const {km, minutes} = workoutSummary(xml);
+      $('activityInfo').textContent = 'GPS distance · ' + km.toFixed(2) + ' km · ' +
+        (minutes === null ? 'Timing unavailable' : minutes.toFixed(1) + ' min elapsed within segments');
+      return;
+    }
     if (file.size > 65536) throw Error('Use a daily summary smaller than 64 KiB.');
     const samples = parseActivity(await file.text());
     if (id !== importId) return;
@@ -113,3 +122,8 @@ $('copyList').onclick = async () => {
     status.textContent = 'Select and copy this list manually · ' + list;
   }
 };
+
+providers('trackers', {
+  Strava:'https://www.strava.com/athlete/training',
+  'Garmin Connect':'https://connect.garmin.com/modern/activities'
+});

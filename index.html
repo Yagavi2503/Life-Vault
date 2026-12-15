@@ -53,11 +53,13 @@
 <div class="vendors" id="restaurants"></div><p>Prefer ready-to-eat groceries? <a href="#shelf">Explore firstclub and other stores →</a></p>
 <p>Check ingredients directly with the restaurant. Suggestions come from your local recipe list. Availability and prices are not checked.</p></section>
 <section hidden data-view="movement"><h2>How did your week move?</h2>
-<p>Import a daily CSV from a tracker or spreadsheet. Use <b>date,steps,active_kcal</b> with ISO dates and one row per day. <a href="example.csv" download>Get a sample CSV</a>.</p>
-<label>Activity CSV <input type="file" accept=".csv" id="activityFile"></label>
+<p>Export a GPS workout as GPX from Strava or Garmin Connect, then select it below to estimate distance and elapsed time. GPS files can contain private locations. Processing happens in this tab.</p>
+<div class="vendors" id="trackers"></div>
+<p>For daily steps, import a daily CSV from a tracker or spreadsheet. Use <b>date,steps,active_kcal</b> with ISO dates and one row per day. <a href="example.csv" download>Get a sample CSV</a>.</p>
+<label>Workout GPX or daily CSV <input type="file" accept=".csv,.gpx" id="activityFile"></label>
 <button id="clearActivity">Clear activity</button>
 <div id="activityInfo" role="status"></div><div id="days"></div>
-<p>Active calories are tracker estimates. These readings stay in memory for this page only and do not affect food rankings.</p></section>
+<p>Each import replaces the previous view. No account is linked or synced. Active calories are tracker estimates. These readings stay in memory for this page only and do not affect food rankings.</p></section>
 <footer>Stored on this device · For household planning only. Recipes cannot verify allergies, special diets or food safety.</footer>
 </main>
 <script src="activity.js"></script>
