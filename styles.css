@@ -73,3 +73,11 @@ footer {color:#58675c;font-size:.92rem;padding-top:20px}
 .vendors a:hover,.vendors a:focus-visible{box-shadow:inset 0 0 0 2px #235a46}
 #needs input{width:auto;accent-color:#21563e}
 #basketStatus{overflow-wrap:anywhere}
+.todayLink{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:18px 22px;background:#214e40;color:white;border-radius:18px;text-decoration:none}
+.todayLink span{color:#dcf4df;margin-right:auto}
+.todayLink b:last-child{color:#ffe094}
+.dailyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:22px 0}
+.dailyGrid article{padding:22px;background:#d4edda;border-radius:18px;overflow-wrap:anywhere}
+.dailyGrid article+article{background:#fff0c1}
+.dailyGrid h2,[data-view="today"]>h2{margin-top:10px;font-size:1.5rem}
+#rememberBuy:disabled{opacity:.7;cursor:default}

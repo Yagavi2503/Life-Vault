@@ -56,3 +56,9 @@ No sign-in, cloud backup, encrypted vault or remote model is provided. Use nickn
 ## Tests
 
 Use Node 18+ to run `node test.js` , `node menu.test.js` and `node activity.test.js`. These check exclusions, pantry dates, preference updates, combination counts, list deduplication and empty menus. [CI workflow](.github/workflows/menu.yml)
+
+## A daily plan for one person or everyone
+
+Open **Today** and select a household member or Everyone. The choice carries over to Meals. Try adding rice and lemon in Pantry with today’s date. If preferences allow both, Lemon rice is a complete option. Past-date entries are excluded. The planner checks ingredient names only, so confirm quantities and suitability before cooking.
+
+Today favours a dish with all listed ingredients, then one using an item dated today, then fewer missing items. The existing preference score breaks ties. If ingredients are missing, add them as one in-app shopping reminder. An identical open reminder due today or earlier blocks duplicates. Mark it done after shopping and update Pantry separately. Reminders are local to this browser and do not send push notifications.

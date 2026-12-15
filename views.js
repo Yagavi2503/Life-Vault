@@ -17,7 +17,7 @@ for (const [id, name, question, purpose] of choices) {
 
 function view() {
   const key = location.hash.slice(1);
-  const choice = choices.find(([id]) => id === key);
+  const choice = key === 'today' ? ['today','Today'] : choices.find(([id]) => id === key);
   $('welcome').hidden = Boolean(choice);
   $('back').hidden = !choice;
   for (const section of document.querySelectorAll('[data-view]')) section.hidden = section.dataset.view !== key;

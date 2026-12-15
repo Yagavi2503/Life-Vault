@@ -4,17 +4,30 @@
 <link rel="stylesheet" href="styles.css">
 
 <main>
-<nav><a class="brand" href="#home">LifeVault<span>✳</span></a><a href="#home">Home</a><a href="#cook">Meals</a><a href="#list">Reminders</a></nav>
+<nav><a class="brand" href="#home">LifeVault<span>✳</span></a><a href="#home">Home</a><a href="#today">Today</a><a href="#cook">Meals</a><a href="#list">Reminders</a></nav>
 <div id="welcome">
 <header><small>THE FAMILY PLANNER</small><h1>What would make<br>today easier?</h1><p>From the groceries on your shelf to the walk you just finished.</p>
 <svg viewBox="0 0 260 230" aria-hidden="true"><circle fill="#ffe094" cx="128" cy="116" r="105"/>
 <g stroke="#315344" stroke-width="5" fill="#78b67b"><path d="M130 160Q60 82 133 23Q183 101 130 160Z"/><path d="M119 167Q12 154 44 60Q129 80 119 167Z"/><path d="M137 168Q130 59 225 62Q239 149 137 168Z"/></g>
 <circle cx="90" cy="131" r="39" fill="#ff7256"/><circle cx="157" cy="136" r="42" fill="#ec9440"/><path d="M31 132H230Q209 220 129 217Q51 212 31 132Z" fill="#fff9ed" stroke="#315344" stroke-width="5"/><path d="M43 156Q124 179 218 156" stroke="#cb5b48" stroke-width="12" fill="none"/></svg></header>
+<a class="todayLink" href="#today"><b>What can I make today?</b><span id="brief"></span><b>See my day →</b></a>
 <div id="choices"></div>
 <button id="demo">Try sample household</button> <button id="reset">Clear household</button>
 </div>
 <p id="status" role="status"></p>
 <a id="back" href="#home" hidden>← All tools</a>
+<section hidden data-view="today">
+<small id="todayDate"></small><h2>What can I make today?</h2>
+<label>Plan for <select id="audience"></select></label> · <a href="#family">Manage preferences</a>
+<div class="dailyGrid">
+<article><small>Meal idea</small><h2 id="dish"></h2><p id="reason"></p>
+<button id="rememberBuy">Remind me to shop today</button>
+<p><a href="#cook">Explore more meals →</a></p></article>
+<article><small>Pantry check</small><p id="dated"></p><p id="past"></p><a href="#shelf">Update pantry →</a></article>
+</div>
+<h2>Due today or overdue</h2><div id="dueNow" aria-live="polite"></div>
+<p><a href="#list">Manage reminders →</a></p>
+</section>
 <section hidden data-view="family"><h2>Who’s eating?</h2><p>Use nicknames and ordinary food preferences. Choose names from the ingredient guide on the Meals page.</p>
 <form id="person"><label>Nickname<br><input id="nickname" required maxlength="32"></label>
 <label>Skip ingredients<br><input placeholder="onion, milk" id="avoid" maxlength="200"></label>

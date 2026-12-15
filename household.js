@@ -97,6 +97,7 @@ function render(){
   }
   const list=suggestions(state,people,today)
   showMenu(list, today)
+  renderDay(today)
   if(!list.length)$('meals').textContent='No matching recipes.'
   for(const r of list){
     const votes=new Map(state.votes)
@@ -115,6 +116,40 @@ function render(){
   const warning = storage ? '' : 'Storage unavailable · changes may be lost · ';
   $('status').textContent = warning + dated + (dated === 1 ? ' item' : ' items') +
     ' dated today · ' + due + (due === 1 ? ' reminder due' : ' reminders due');
+}
+function renderDay(today) {
+  const audience = $('audience')
+  audience.replaceChildren(...Array.from($('who').options, option => option.cloneNode(true)))
+  audience.value = $('who').value
+  const {dish, dated, past, due} = dailyPlan(state, audience.value, today)
+  $('todayDate').textContent = new Date(today + 'T12:00:00').toLocaleDateString(undefined,
+    {weekday:'long', day:'numeric', month:'long'})
+  $('brief').textContent = state.food.length ? (dish?.name || 'Review preferences') + ' · ' + due.length + ' due'
+    : 'Start with what’s in your kitchen'
+  $('dish').textContent = dish?.name || 'No matching dish'
+  $('reason').textContent = dish ? (dish.urgent ? 'Uses an item dated today. ' : '') +
+    (dish.missing.length ? 'Missing from your pantry · ' + dish.missing.join(', ') :
+    'All listed ingredients are in stock · ' + dish.items.join(', ')) :
+    'Check the ingredient preferences for the selected people.'
+  $('dated').textContent = dated.length ? 'Dated today · ' + dated.join(', ') : 'No items dated today.'
+  $('past').textContent = past.length ? 'Past date · ' + past.join(', ') + '. These entries are excluded from meals.' :
+    (state.food.length ? 'No past dates.' : 'Add ingredients to get a closer match.')
+  const buy = $('rememberBuy')
+  buy.hidden = !dish?.missing.length
+  const title = 'Buy ' + (dish?.missing.join(', ') || '')
+  buy.disabled = due.some(t => t.title === title)
+  buy.textContent = buy.disabled ? 'Already on your list' : 'Remind me to shop today'
+  buy.onclick = () => {
+    state.tasks.push({date:day(), title})
+    save()
+  }
+  $('dueNow').textContent = due.length ? '' : 'You’re all caught up.'
+  for (const t of due) row('dueNow', t.title + (t.date < today ? ' · overdue since ' + t.date : ' · today'),
+    [['Done', () => remove('tasks',t)]])
+}
+$('audience').onchange = () => {
+  $('who').value = $('audience').value
+  render()
 }
 $('size').onchange = $('who').onchange = render;
 $('savePlan').onclick = () => historyAction('save');
