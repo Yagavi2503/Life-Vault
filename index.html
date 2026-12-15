@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LifeVault</title>
+<style>
+*{box-sizing:border-box}body{--accent:#9b4933;margin:0;background:#faf5ef;color:#19283c;font:16px/1.55 system-ui}
+main{width:min(1060px,92%);margin:36px auto}header,section,.card{border-radius:18px;padding:clamp(16px,3vw,32px);margin-bottom:18px;background:white;border:1px solid #dce2e8}
+header{background:#3b2925;color:white;border-top:5px solid var(--accent)}h1{font-size:clamp(30px,6vw,54px);letter-spacing:-.05em;margin:4px 0}h2{font-size:20px;margin:0 0 12px}small{text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr));gap:14px}strong{display:block;font-size:32px;letter-spacing:-1px}button,input,select,textarea{font:inherit;border:1px solid #c3ccd6;border-radius:9px;padding:9px 13px;max-width:100%;margin:4px 0}
+button{background:var(--accent);border-color:transparent;color:white;cursor:pointer;font-weight:600}button:hover{filter:brightness(.87)}textarea{width:100%;font:14px/1.6 monospace}.row{padding:12px 0;border-bottom:1px solid #dde3ea;overflow-wrap:anywhere}.warn{color:#ad341d;font-weight:bold}svg{width:100%;background:linear-gradient(#fff,#eef2f5)}#status{font-weight:600}label{display:inline-block;margin-right:10px}p{overflow-wrap:anywhere}
+</style>
+<main><header><small>Household planner · Stored on this device</small><h1>LifeVault</h1></header>
+
+<section><h2>Today at home</h2>
+<p>Use nicknames and food preferences only. This planner cannot check allergies, medical diets or food safety.</p>
+<button id="demo">Try sample household</button> <button id="reset">Clear household</button>
+<p id="status" role="status"></p></section>
+<div class="grid">
+<section><h2>Household</h2>
+<form id="person"><label>Nickname<br><input id="nickname" required maxlength="32"></label>
+<label>Skip ingredients<br><input placeholder="onion, milk" id="avoid" maxlength="200"></label>
+<button>Add member</button></form><div id="members"></div></section>
+<section><h2>Pantry</h2>
+<form id="stock"><label>Ingredient<br><input required id="ingredient" maxlength="40" placeholder="rice"></label>
+<label>Use by<br><input required type="date" id="expiry"></label>
+<button>Add item</button></form><div id="pantry"></div></section></div>
+<section><h2>Meal shortlist</h2>
+<label>Cooking for <select id="who"></select></label>
+<details><summary>Ingredient names and matching</summary><p id="names"></p>Use these exact names separated by commas. Recipes list key ingredients only.</details>
+<div id="meals"></div></section>
+<section><h2>Household reminders</h2><form id="todo">
+<label>Task <input id="task" maxlength="90" required></label>
+<label>Due <input type="date" id="due" required></label>
+<button>Add reminder</button></form><div id="tasks"></div></section>
+</main>
+<script src="planner.js"></script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+
+const key='lifevault-v1'
+const empty=()=>({people:[],food:[],votes:[],tasks:[]})
+const day=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+let state=empty(), storage=true
+try {state=JSON.parse(localStorage.getItem(key))||empty()}catch{storage=false}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state))}catch{storage=false}
+  render()
+}
+function row(parent,text,buttons){
+  const line=document.createElement('div')
+  line.className='row'
+  const label=document.createElement('div')
+  label.textContent=text
+  line.append(label)
+  for(const [title,handler] of buttons){
+    const button=document.createElement('button')
+    button.textContent=title
+    button.onclick=handler
+    button.style.marginRight='6px'
+    line.append(button)
+  }
+  $(parent).append(line)
+}
+function remove(group,item){
+  state[group]=state[group].filter(x=>x!==item)
+  save()
+}
+function render(){
+  const today=day(), selected=$('who').value
+  for(const id of ['members','pantry','tasks','meals','who'])$(id).replaceChildren()
+  $('who').add(new Option('Everyone',''))
+  for(const member of state.people){
+    $('who').add(new Option(member.name,member.name))
+    row('members',member.name+' · skips '+(member.avoid||'nothing listed'),[['Remove',()=>remove('people',member)]])
+  }
+  $('who').value=state.people.some(m=>m.name===selected)?selected:''
+  const people=state.people.filter(m=>!$('who').value||m.name===$('who').value)
+  for(const f of state.food.sort((a,b)=>a.date.localeCompare(b.date))){
+    row('pantry',f.name+' · '+f.date+(f.date<today?' · past date':f.date===today?' · today':''),[['Remove',()=>remove('food',f)]])
+  }
+  for(const t of state.tasks.sort((a,b)=>a.date.localeCompare(b.date))){
+    row('tasks',t.title+' · '+t.date+(t.date<today?' · overdue':''),[['Done',()=>remove('tasks',t)]])
+  }
+  const list=suggestions(state,people,today)
+  if(!list.length)$('meals').textContent='No matching recipes.'
+  for(const r of list){
+    const votes=new Map(state.votes)
+    function vote(v){
+      if(votes.get(r.name)===v)votes.delete(r.name)
+      else votes.set(r.name,v)
+      state.votes=[...votes]
+      save()
+    }
+    const label=r.name+' · '+r.items.join(', ')+(r.urgent?' · uses an item dated today':'')
+    row('meals',label+' · '+(r.missing.length?'Shopping list: '+r.missing.join(', '):'Key ingredients in stock'),
+      [[votes.get(r.name)===1?'Liked ✓':'Like',()=>vote(1)],[votes.get(r.name)===-1?'Skipped ✓':'Less often',()=>vote(-1)]])
+  }
+  $('status').textContent=(storage?'':'Storage unavailable · changes may be lost · ')+state.food.filter(f=>f.date===today).length+' items dated today · '+state.tasks.filter(t=>t.date<=today).length+' reminders due'
+}
+$('who').onchange=render
+$('person').onsubmit=e=>{
+  e.preventDefault()
+  const name=$('nickname').value.trim()
+  if(!name||state.people.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('Enter a unique nickname')
+  state.people.push({name,avoid:$('avoid').value.trim()})
+  e.target.reset()
+  save()
+}
+$('stock').onsubmit=e=>{
+  e.preventDefault()
+  const name=$('ingredient').value.trim().toLowerCase()
+  if(!name)return
+  state.food.push({name,date:$('expiry').value})
+  $('ingredient').value=''
+  save()
+}
+$('todo').onsubmit=e=>{
+  e.preventDefault()
+  if(!$('task').value.trim())return
+  state.tasks.push({title:$('task').value.trim(),date:$('due').value})
+  $('task').value=''
+  save()
+}
+$('demo').onclick=()=>{
+  if(Object.values(state).some(x=>x.length))return alert('Clear the household before loading sample data.')
+  state.people=[{name:'Asha',avoid:'onion'},{name:'Sam',avoid:'milk'}]
+  state.food=['rice','lemon'].map(name=>({name,date:day()}))
+  state.tasks=[{title:'Check pantry dates',date:day()}]
+  save()
+}
+$('reset').onclick=()=>{if(confirm('Delete all members, pantry items, ratings and reminders?')){state=empty();save()}}
+$('names').textContent=[...new Set(recipes.flatMap(r=>r.items))].sort().join(', ')
+$('expiry').value=$('due').value=day()
+render()
+setInterval(()=>{if($('due').dataset?.today!==day()){render();$('due').dataset.today=day()}},60000)
+
+</script></html>
