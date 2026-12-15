@@ -33,3 +33,22 @@ function suggestions(state, people, today) {
   }).sort((a,b)=>b.score-a.score)
 }
 if(typeof module!=='undefined') module.exports={suggestions,recipes,tokens}
+
+// Prefer a complete dish, then use ingredients dated today, then minimise purchases.
+// Stable ordering preserves the existing taste score when these priorities tie.
+function dailyPlan(state, name, today) {
+  const people = name ? state.people.filter(p => p.name === name) : state.people
+  const options = suggestions(state, people, today)
+  const dish = options.sort((a,b) =>
+    Number(Boolean(a.missing.length)) - Number(Boolean(b.missing.length)) ||
+    Number(b.urgent) - Number(a.urgent) ||
+    a.missing.length - b.missing.length
+  )[0]
+  return {
+    dish,
+    dated: state.food.filter(f => f.date === today).map(f => f.name),
+    past: state.food.filter(f => f.date < today).map(f => f.name),
+    due: state.tasks.filter(t => t.date <= today)
+  }
+}
+if(typeof module!=='undefined') module.exports.dailyPlan=dailyPlan
