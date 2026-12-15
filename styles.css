@@ -66,3 +66,10 @@ progress {width:100%;accent-color:#32806f}
 footer {color:#58675c;font-size:.92rem;padding-top:20px}
 @media(max-width:760px){#choices{grid-template-columns:1fr 1fr}header p{max-width:70%}nav{gap:12px}}
 @media(max-width:520px){#choices{grid-template-columns:1fr}header{padding:24px 18px}header svg{width:26%;top:auto;bottom:3%;height:35%}nav .brand{width:100%}header p{font-size:.92rem}}
+.vendors,#needs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.vendors a,#needs label{padding:12px 16px;border-radius:14px;background:#dbf3df;color:#173f34;font-weight:650;text-decoration:none}
+.vendors a:nth-child(3n+2){background:#ffe4bd}
+.vendors a:nth-child(3n){background:#ede4ff}
+.vendors a:hover,.vendors a:focus-visible{box-shadow:inset 0 0 0 2px #235a46}
+#needs input{width:auto;accent-color:#21563e}
+#basketStatus{overflow-wrap:anywhere}

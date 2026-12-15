@@ -1,9 +1,9 @@
 'use strict';
 const choices = [
   ['cook','Meal planner','Out of dinner ideas?', 'Get up to three dishes and one shopping list.'],
-  ['shelf','Pantry','What needs using today?', 'Check dates before buying more groceries.'],
+  ['shelf','Pantry','What needs using today?', 'Check dates and shop missing ingredients.'],
   ['family','Household','Cooking for different tastes?', 'Save ingredients each person prefers to skip.'],
-  ['order','Order ideas','Too tired to cook?', 'Take a dish idea from your menu to Swiggy.'],
+  ['order','Order ideas','Too tired to cook?', 'Take a dish idea from your menu to Swiggy or Zomato.'],
   ['movement','Activity','Walked more this week?', 'Compare daily steps from a tracker export.'],
   ['list','Reminders','Keep forgetting the milk?', 'Put a date on your next grocery run.']
 ];
@@ -80,3 +80,36 @@ $('activityFile').onchange = async event => {
 };
 window.addEventListener('hashchange', view);
 view();
+
+function providers(id, services) {
+  for (const [name, url] of Object.entries(services)) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = name + ' ↗';
+    $(id).append(link);
+  }
+}
+providers('restaurants', {Swiggy:'https://www.swiggy.com/', Zomato:'https://www.zomato.com/'});
+providers('shops', {
+  Zepto:'https://www.zepto.com/', Blinkit:'https://blinkit.com/',
+  firstclub:'https://www.firstclub.co.in/', 'DMart Ready':'https://www.dmart.in/',
+  bigbasket:'https://www.bigbasket.com/', 'Swiggy Instamart':'https://www.swiggy.com/instamart'
+});
+$('copyList').onclick = async () => {
+  const checked = Array.from($('needs').querySelectorAll(':checked'), box => box.value);
+  const items = new Set(checked.concat($('extra').value.split(',')).map(s => s.trim().toLowerCase()).filter(Boolean));
+  const status = $('basketStatus');
+  if (!items.size) {
+    status.textContent = 'Select an ingredient or enter an extra item first.';
+    return;
+  }
+  const list = [...items].join(', ');
+  try {
+    await navigator.clipboard.writeText(list);
+    status.textContent = 'Copied · ' + list;
+  } catch {
+    status.textContent = 'Select and copy this list manually · ' + list;
+  }
+};

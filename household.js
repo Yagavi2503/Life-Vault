@@ -5,6 +5,17 @@ let currentMenu;
 function showMenu(options, today) {
   const count = Number($('size').value);
   currentMenu = bestMenu(options, state.food, today, count);
+  $('needs').replaceChildren();
+  $('basketStatus').textContent = '';
+  for (const item of currentMenu?.shopping || []) {
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = true;
+    box.value = item;
+    const label = document.createElement('label');
+    label.append(box, ' ' + item);
+    $('needs').append(label);
+  }
   $('menu').replaceChildren();
   $('savePlan').disabled = !currentMenu;
   if (!currentMenu) {
@@ -141,7 +152,7 @@ $('demo').onclick=()=>{
   state.tasks=[{title:'Check pantry dates',date:day()}]
   save()
 }
-$('reset').onclick=()=>{if(confirm('Delete all members, pantry items, ratings, saved menus and reminders?')){state=empty();save();historyAction('clear')}}
+$('reset').onclick=()=>{if(confirm('Delete all members, pantry items, ratings, saved menus and reminders?')){$('extra').value='';state=empty();save();historyAction('clear')}}
 $('names').textContent=[...new Set(recipes.flatMap(r=>r.items))].sort().join(', ')
 $('expiry').value=$('due').value=day()
 render()

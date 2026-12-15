@@ -22,13 +22,22 @@
 <section hidden data-view="shelf"><h2>What’s in the kitchen?</h2><p>Add an ingredient and its date, then <a href="#cook">plan meals</a> around what’s available.</p>
 <form id="stock"><label>Ingredient<br><input required id="ingredient" maxlength="40" placeholder="rice"></label>
 <label>Use by<br><input required type="date" id="expiry"></label>
-<button>Add item</button></form><div id="pantry"></div></section>
+<button>Add item</button></form><div id="pantry"></div>
+<h3>Running low on vegetables?</h3>
+<p>Tick the missing ingredients you need for your <a href="#cook">current menu</a>. Add extras below. Changes to the menu or pantry refresh the ingredient selection.</p>
+<div id="needs"></div>
+<label>Extras, separated by commas <input id="extra" maxlength="300" placeholder="carrots, milk"></label>
+<button id="copyList">Copy shopping list</button>
+<p role="status" id="basketStatus"></p>
+<h3>Where would you like to shop?</h3>
+<div class="vendors" id="shops"></div>
+<p>Open a store and search for each item. Check delivery to your postcode, prices and stock there. No list is sent and no cart is created.</p></section>
 <section hidden data-view="cook"><h2>What should we cook?</h2><p>Pick who’s eating and how many dishes you need. Add <a href="#family">people</a> and <a href="#shelf">pantry items</a> for a closer match.</p>
 <label>Cooking for <select id="who"></select></label>
 <details><summary>Ingredient names and matching</summary><p id="names"></p>Use these exact names separated by commas. Recipes list key ingredients only.</details>
 <label>Menu size <select id="size"><option>1</option><option>2</option><option selected>3</option></select></label>
 <div id="menu" aria-live="polite"></div>
-<button id="savePlan">Save menu</button>
+<p><a href="#shelf">Shop missing ingredients →</a> · <a href="#order">Order a dish →</a></p><button id="savePlan">Save menu</button>
 <button id="forget">Clear saved menus</button>
 <p id="historyStatus" role="status"></p>
 <details><summary>Recent menus</summary><div id="recent"></div></details>
@@ -39,9 +48,9 @@
 <label>Due <input type="date" id="due" required></label>
 <button>Add reminder</button></form><div id="tasks"></div></section>
 <section hidden data-view="order"><h2>Taking a night off cooking?</h2>
-<p>Search for a dish from your current <a href="#cook">menu</a>. Copy its name, then open Swiggy and paste it into search.</p>
+<p>Search for a dish from your current <a href="#cook">menu</a>. Copy its name, then choose a restaurant service and paste it into search.</p>
 <div id="orderIdeas"></div><p id="copied" role="status"></p>
-<a class="cta" href="https://www.swiggy.com/" referrerpolicy="no-referrer" target="_blank" rel="noopener">Open Swiggy ↗</a>
+<div class="vendors" id="restaurants"></div><p>Prefer ready-to-eat groceries? <a href="#shelf">Explore firstclub and other stores →</a></p>
 <p>Check ingredients directly with the restaurant. Suggestions come from your local recipe list. Availability and prices are not checked.</p></section>
 <section hidden data-view="movement"><h2>How did your week move?</h2>
 <p>Import a daily CSV from a tracker or spreadsheet. Use <b>date,steps,active_kcal</b> with ISO dates and one row per day. <a href="example.csv" download>Get a sample CSV</a>.</p>
