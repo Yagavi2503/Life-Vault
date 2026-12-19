@@ -1,0 +1,24 @@
+name: LifeVault AI checks
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core
+      - run: pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest -v test_app test_wellness
+      - run: node --check static/app.js && node --check static/sw.js && node --check static/lifevault.js && node --check static/lifevault-activity.js
+      - run: |
+          tmp=$(mktemp -d)
+          DATABASE="$tmp/test.db" KEY_DIR="$tmp/keys" python app.py > "$tmp/server.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true; cat "$tmp/server.log"' EXIT
+          for i in {1..15}; do if curl -fs http://127.0.0.1:5000/api/health; then break; fi; sleep 1; done
+          python test_browser.py

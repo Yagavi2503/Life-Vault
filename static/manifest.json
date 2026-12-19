@@ -1,0 +1,21 @@
+{
+  "name": "LifeVault AI Household Assistant",
+  "short_name": "LifeVault AI",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8f2",
+  "theme_color": "#174b39",
+  "icons": [
+    {
+      "src": "/static/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
